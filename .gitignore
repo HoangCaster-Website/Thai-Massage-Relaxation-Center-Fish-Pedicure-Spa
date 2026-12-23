@@ -1,0 +1,6 @@
+# Keep the owner's notes and original WhatsApp exports out of GitHub Pages.
+/note.txt
+/*.jpeg
+/*.mp4
+.DS_Store
+Thumbs.db

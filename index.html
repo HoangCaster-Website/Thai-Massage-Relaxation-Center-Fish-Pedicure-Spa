@@ -44,6 +44,7 @@
 
   <a class="skip" href="#treatments" data-hu="Ugrás a kezelésekhez">Skip to treatments</a>
   <div class="opening" aria-hidden="true"><img src="assets/lotus.svg" width="110" height="93" alt=""><span>Thai Massage</span><i></i></div>
+  <audio id="spa-music" src="assets/garden-spa.mp3" preload="none" loop></audio>
 
   <header id="header">
     <div class="topbar wrap">
@@ -60,6 +61,13 @@
         <a class="mobile-tel" href="tel:+36305510999"><svg><use href="#phone"/></svg> +36 30 551 0999</a>
       </nav>
       <div class="tools">
+        <button type="button" id="music-toggle" aria-controls="spa-music" aria-pressed="false" aria-label="Spa music" data-label="Háttérzene">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 17V6l11-3v12M9 10l11-3"/>
+            <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/>
+            <path class="music-slash" d="M3 3l18 18"/>
+          </svg>
+        </button>
         <div class="languages">
           <button id="language" aria-controls="language-list" aria-expanded="false" aria-label="Select language" data-label="Nyelvválasztás"><svg><use href="#globe"/></svg><span>EN</span><svg class="tiny"><use href="#down"/></svg></button>
           <div id="language-list" hidden>

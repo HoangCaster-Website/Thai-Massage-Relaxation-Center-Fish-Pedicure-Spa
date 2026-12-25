@@ -14,6 +14,43 @@ const local = pair => pair[Number(hu)];
 const minutes = n => n + tr(' min', ' perc');
 $('#year').textContent = new Date().getFullYear();
 
+// Respect a guest's choice even across visits. A browser may require a tap
+// before it permits sound, so the control reflects actual playback.
+const music = $('#spa-music');
+const musicToggle = $('#music-toggle');
+const musicKey = 'vaci10-music';
+let musicEnabled = true;
+try { musicEnabled = localStorage.getItem(musicKey) !== 'off' } catch {}
+music.volume = 0.6;
+
+function updateMusicControl() {
+  musicToggle.setAttribute('aria-pressed', String(!music.paused));
+  musicToggle.title = music.paused ? tr('Play spa music','Háttérzene indítása') : tr('Pause spa music','Háttérzene szüneteltetése');
+}
+function syncMusic() {
+  if (!musicEnabled || document.hidden) {
+    music.pause();
+  } else if (music.paused) {
+    music.play().catch(updateMusicControl);
+  }
+}
+music.addEventListener('playing', updateMusicControl);
+music.addEventListener('pause', updateMusicControl);
+// Some WebKit players rewind at the loop boundary but remain paused.
+music.addEventListener('seeked', () => {
+  if (music.currentTime < 0.25 && music.paused) syncMusic();
+});
+musicToggle.onclick = () => {
+  musicEnabled = music.paused;
+  try { localStorage.setItem(musicKey, musicEnabled ? 'on' : 'off') } catch {}
+  syncMusic();
+};
+document.addEventListener('click', event => {
+  if (event.isTrusted && !musicToggle.contains(event.target) && musicEnabled && music.paused) syncMusic();
+}, true);
+document.addEventListener('visibilitychange', syncMusic);
+syncMusic();
+
 // Header and mobile navigation
 function menu(open) {
   document.body.classList.toggle('menu-open', open);
@@ -534,6 +571,7 @@ function setLanguage(language, initial = false) {
   hu = language==='hu';
   document.documentElement.lang = language;
   translations.forEach(apply => apply());
+  updateMusicControl();
   $('#language span').textContent = language.toUpperCase();
   $$('[data-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.lang === language)));
   showSlide(slide, !initial);

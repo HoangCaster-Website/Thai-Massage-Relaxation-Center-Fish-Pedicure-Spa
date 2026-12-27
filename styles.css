@@ -84,11 +84,6 @@ nav a:hover,nav .active{color:var(--gold)}
 nav a:hover:after,nav .active:after{transform:scaleX(1)}
 .mobile-tel,#nav-toggle{display:none}
 .tools{gap:clamp(19px,2vw,36px)}
-#music-toggle{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid #fff6;border-radius:50%;transition:color .3s,background .3s,border-color .3s}
-#music-toggle svg{width:19px;height:19px;stroke-width:1.8}
-#music-toggle:hover{border-color:var(--gold)}
-#music-toggle[aria-pressed=true]{background:var(--gold);color:var(--pine);border-color:var(--gold)}
-#music-toggle[aria-pressed=true] .music-slash{display:none}
 .book-header{min-height:46px;padding-inline:25px;gap:15px}
 .languages{position:relative}
 .languages>button{gap:8px;min-height:44px;font-size:14px}
@@ -148,6 +143,34 @@ nav a:hover:after,nav .active:after{transform:scaleX(1)}
 .hero-text p{animation-delay:.87s}
 .hero-actions{animation:rise .8s 1s var(--flow) both}
 .hero-text.changing>*{animation:none}
+
+/* A Thai welcome at the entrance to the spa */
+.welcome{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(420px,43vw,760px);background:radial-gradient(ellipse at 73% 47%,#244739,#10291f 66%);color:var(--white);border-top:1px solid #e9c58755}
+.welcome-photo{position:absolute;z-index:-2;left:0;top:0;width:min(48%,860px);height:100%;object-fit:cover;object-position:55% 46%;filter:blur(1.1px);opacity:.82;mask-image:linear-gradient(90deg,#000 52%,transparent 100%)}
+.welcome:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#091f186b,transparent 20%,transparent 78%,#10291fa6)}
+.welcome-copy{width:52%;margin-left:44%;text-align:center;padding:48px 0}
+.welcome-lotus{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold);margin-bottom:22px}
+.welcome-lotus:before,.welcome-lotus:after{content:"";width:clamp(46px,7vw,128px);height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.welcome-lotus:after{transform:rotate(180deg)}
+.welcome h2{font:400 clamp(58px,6.8vw,116px)/1.35 "Leelawadee UI","Thonburi","Noto Sans Thai",Tahoma,sans-serif;letter-spacing:normal;color:var(--gold)}
+.welcome-roman{font:500 clamp(42px,4.6vw,84px)/1.12 var(--serif);letter-spacing:-.035em}
+.welcome-roman span{font-size:.54em;vertical-align:middle;letter-spacing:normal}
+.welcome-line{margin-top:26px;font-size:clamp(11px,1vw,15px);line-height:1.6;font-weight:500;text-transform:uppercase;letter-spacing:.23em}
+@media(min-width:1800px){
+  .welcome-photo{left:calc(50% - 900px);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 55%,transparent)}
+  .welcome-copy{width:900px;margin-left:calc(50% - 90px)}
+}
+@media(max-width:740px){
+  .welcome{min-height:0;padding-top:min(104vw,620px);background:#10291f}
+  .welcome-photo{width:100%;height:min(128vw,695px);object-position:55% 43%;mask-image:linear-gradient(#000 52%,transparent 96%);filter:blur(.7px)}
+  .welcome-copy{width:100%;margin:0;padding:0 12px 46px}
+  .welcome-lotus{margin-bottom:10px;gap:12px}
+  .welcome-lotus img{width:45px;height:auto}
+  .welcome-lotus:before,.welcome-lotus:after{width:68px}
+  .welcome h2{font-size:clamp(46px,12.5vw,68px)}
+  .welcome-roman{font-size:clamp(36px,10.6vw,53px)}
+  .welcome-line{font-size:10px;margin-top:16px;letter-spacing:.18em}
+}
 
 /* Inside the spa */
 .section{padding-block:clamp(90px,8.9vw,155px)}
@@ -487,31 +510,6 @@ figcaption{font-size:15px;margin-top:18px;text-align:center}
   .watch-short{display:inline}
   .watch-label{display:none}
   .hero .eyebrow{font-size:9px}
-}
-@media(max-width:1240px) and (min-width:1000px){
-  .topbar{gap:15px}
-  nav{gap:20px}
-  .tools{gap:12px}
-  .book-header{padding-inline:18px;gap:10px}
-}
-@media(max-width:500px){
-  #music-toggle{width:34px;height:34px}
-  #music-toggle svg{width:17px;height:17px}
-  .tools{gap:7px}
-  .brand{font-size:19px;gap:5px}
-  .brand img{width:34px}
-  .tools .book-header{padding-inline:12px;font-size:12px}
-}
-@media(max-width:389px){
-  .topbar,.tools{gap:4px}
-  .brand{font-size:18px}
-  .brand img{width:30px}
-  .brand small{font-size:6px}
-  #nav-toggle{width:34px}
-  .languages>button{gap:4px}
-}
-@media(max-width:349px){
-  .brand img{display:none}
 }
 @media(max-height:740px) and (max-width:740px){
   .hero-thumbs{margin-top:20px}

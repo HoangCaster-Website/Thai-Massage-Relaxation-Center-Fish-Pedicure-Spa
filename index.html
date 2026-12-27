@@ -12,7 +12,7 @@
   <meta property="og:image" content="assets/photos/reading.jpg">
   <link rel="icon" href="assets/lotus.svg" type="image/svg+xml">
   <link rel="preload" href="assets/photos/reading.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=welcome">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org","@type":"DaySpa",
@@ -23,7 +23,7 @@
   }
   </script>
   <script defer src="assets/menu.js"></script>
-  <script defer src="assets/spa.js"></script>
+  <script defer src="assets/spa.js?v=welcome"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -44,7 +44,7 @@
 
   <a class="skip" href="#treatments" data-hu="Ugrás a kezelésekhez">Skip to treatments</a>
   <div class="opening" aria-hidden="true"><img src="assets/lotus.svg" width="110" height="93" alt=""><span>Thai Massage</span><i></i></div>
-  <audio id="spa-music" src="assets/garden-spa.mp3?v=30662a05" preload="none" loop></audio>
+  <audio id="spa-music" src="assets/garden-spa.mp3?v=30662a05" autoplay loop preload="metadata"></audio>
 
   <header id="header">
     <div class="topbar wrap">
@@ -61,13 +61,6 @@
         <a class="mobile-tel" href="tel:+36305510999"><svg><use href="#phone"/></svg> +36 30 551 0999</a>
       </nav>
       <div class="tools">
-        <button type="button" id="music-toggle" aria-controls="spa-music" aria-pressed="false" aria-label="Spa music" data-label="Háttérzene">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 17V6l11-3v12M9 10l11-3"/>
-            <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/>
-            <path class="music-slash" d="M3 3l18 18"/>
-          </svg>
-        </button>
         <div class="languages">
           <button id="language" aria-controls="language-list" aria-expanded="false" aria-label="Select language" data-label="Nyelvválasztás"><svg><use href="#globe"/></svg><span>EN</span><svg class="tiny"><use href="#down"/></svg></button>
           <div id="language-list" hidden>
@@ -124,18 +117,29 @@
       </div>
     </section>
 
-    <section class="section story container" id="spa">
-      <div class="duo" data-reveal>
-        <button class="story-main photo" data-photo-open="garden"><img src="assets/photos/garden.jpg" alt="Rare tropical plants and the fish spa under a brick arch" data-alt="Ritka trópusi növények és a halpedikűr medencéje a boltív alatt" loading="lazy"></button>
-        <button class="story-small photo" data-photo-open="room"><img src="assets/photos/room.jpg" alt="Private couples’ room" data-alt="Privát páros szoba" loading="lazy"></button>
-        <img class="seal" src="assets/lotus.svg" loading="lazy" alt="">
+    <section id="spa">
+      <div class="welcome">
+        <img class="welcome-photo" src="assets/photos/sawasdeekka.jpg" alt="" width="1290" height="1711" decoding="async">
+        <div class="welcome-copy" data-reveal>
+          <div class="welcome-lotus"><img src="assets/lotus.svg" alt="" width="62" height="53"></div>
+          <h2 lang="th">สวัสดีค่ะ</h2>
+          <p class="welcome-roman"><em>Sawasdeekka</em> <span aria-hidden="true">🙏</span></p>
+          <p class="welcome-line" data-hu="Szeretettel várjuk szalonunkban">Welcome to our spa</p>
+        </div>
       </div>
-      <div class="story-copy" data-reveal>
-        <div class="eyebrow"><i class="ornament"></i><span data-hu="A szalon">Our spa</span></div>
-        <h2><span data-hu="Egy kis Thaiföld">A little Thailand</span> <em data-hu="a Váci utcában">on Váci Street</em></h2>
-        <p data-hu="Lépjen be a sétálóutcáról az udvarba, majd kövesse a növényekkel szegélyezett lépcsőt. A régi téglaboltozat alatt Thaiföldről gyűjtött, ritka trópusi növények ölelik körül halpedikűrös medencéinket. Vendégeink itt állnak meg a legszívesebben egy közös fotóra.">Step through the courtyard and follow the plants down the stairs. Beneath an old brick arch, rare tropical leaves collected in Thailand surround our fish pools. It’s our guests’ favourite place to pause for a photo.</p>
-        <p data-hu="Szalonunkban hagyományos thai vendégszeretettel várjuk. Masszőreink figyelmesen fogadják, és az Ön igényeihez igazítják a masszázs erősségét. A tágas, különálló masszázsszobák mindegyikéhez saját zuhanyzó tartozik.">Our team welcomes you with the warmth of a traditional Thai spa. Your therapist will ask how you like your massage and adjust the pressure as they work. Each spacious massage room has a door of its own and a private shower, so you can take your time afterwards.</p>
-        <button class="text-link" id="find-treatment" aria-haspopup="dialog"><span data-hu="Segítség a választáshoz">Help me choose a treatment</span><svg><use href="#diagonal"/></svg></button>
+      <div class="section story container">
+        <div class="duo" data-reveal>
+          <button class="story-main photo" data-photo-open="garden"><img src="assets/photos/garden.jpg" alt="Rare tropical plants and the fish spa under a brick arch" data-alt="Ritka trópusi növények és a halpedikűr medencéje a boltív alatt" loading="lazy"></button>
+          <button class="story-small photo" data-photo-open="room"><img src="assets/photos/room.jpg" alt="Private couples’ room" data-alt="Privát páros szoba" loading="lazy"></button>
+          <img class="seal" src="assets/lotus.svg" loading="lazy" alt="">
+        </div>
+        <div class="story-copy" data-reveal>
+          <div class="eyebrow"><i class="ornament"></i><span data-hu="A szalon">Our spa</span></div>
+          <h2><span data-hu="Egy kis Thaiföld">A little Thailand</span> <em data-hu="a Váci utcában">on Váci Street</em></h2>
+          <p data-hu="Lépjen be a sétálóutcáról az udvarba, majd kövesse a növényekkel szegélyezett lépcsőt. A régi téglaboltozat alatt Thaiföldről gyűjtött, ritka trópusi növények ölelik körül halpedikűrös medencéinket. Vendégeink itt állnak meg a legszívesebben egy közös fotóra.">Step through the courtyard and follow the plants down the stairs. Beneath an old brick arch, rare tropical leaves collected in Thailand surround our fish pools. It’s our guests’ favourite place to pause for a photo.</p>
+          <p data-hu="Szalonunkban hagyományos thai vendégszeretettel várjuk. Masszőreink figyelmesen fogadják, és az Ön igényeihez igazítják a masszázs erősségét. A tágas, különálló masszázsszobák mindegyikéhez saját zuhanyzó tartozik.">Our team welcomes you with the warmth of a traditional Thai spa. Your therapist will ask how you like your massage and adjust the pressure as they work. Each spacious massage room has a door of its own and a private shower, so you can take your time afterwards.</p>
+          <button class="text-link" id="find-treatment" aria-haspopup="dialog"><span data-hu="Segítség a választáshoz">Help me choose a treatment</span><svg><use href="#diagonal"/></svg></button>
+        </div>
       </div>
     </section>
 

@@ -146,8 +146,8 @@ nav a:hover:after,nav .active:after{transform:scaleX(1)}
 
 /* A Thai welcome at the entrance to the spa */
 .welcome{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(420px,43vw,760px);background:radial-gradient(ellipse at 73% 47%,#244739,#10291f 66%);color:var(--white);border-top:1px solid #e9c58755}
-.welcome-photo{position:absolute;z-index:-2;left:0;top:0;width:min(48%,860px);height:100%;object-fit:cover;object-position:55% 46%;filter:blur(1.1px);opacity:.82;mask-image:linear-gradient(90deg,#000 52%,transparent 100%)}
-.welcome:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#091f186b,transparent 20%,transparent 78%,#10291fa6)}
+.welcome-photo{position:absolute;z-index:-2;left:0;top:0;width:min(48%,860px);height:100%;object-fit:cover;object-position:55% 40%;opacity:.96;mask-image:linear-gradient(90deg,#000 64%,#000b 77%,transparent 100%)}
+.welcome:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#091f1859,transparent 17%,transparent 81%,#10291f91)}
 .welcome-copy{width:52%;margin-left:44%;text-align:center;padding:48px 0}
 .welcome-lotus{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--gold);margin-bottom:22px}
 .welcome-lotus:before,.welcome-lotus:after{content:"";width:clamp(46px,7vw,128px);height:1px;background:linear-gradient(90deg,transparent,currentColor)}
@@ -157,12 +157,12 @@ nav a:hover:after,nav .active:after{transform:scaleX(1)}
 .welcome-roman span{font-size:.54em;vertical-align:middle;letter-spacing:normal}
 .welcome-line{margin-top:26px;font-size:clamp(11px,1vw,15px);line-height:1.6;font-weight:500;text-transform:uppercase;letter-spacing:.23em}
 @media(min-width:1800px){
-  .welcome-photo{left:calc(50% - 900px);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 55%,transparent)}
+  .welcome-photo{left:calc(50% - 900px);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 64%,#000b 77%,transparent)}
   .welcome-copy{width:900px;margin-left:calc(50% - 90px)}
 }
 @media(max-width:740px){
   .welcome{min-height:0;padding-top:min(104vw,620px);background:#10291f}
-  .welcome-photo{width:100%;height:min(128vw,695px);object-position:55% 43%;mask-image:linear-gradient(#000 52%,transparent 96%);filter:blur(.7px)}
+  .welcome-photo{width:100%;height:min(128vw,695px);object-position:55% 43%;mask-image:linear-gradient(#000 62%,#000b 75%,#0003 86%,transparent 96%)}
   .welcome-copy{width:100%;margin:0;padding:0 12px 46px}
   .welcome-lotus{margin-bottom:10px;gap:12px}
   .welcome-lotus img{width:45px;height:auto}

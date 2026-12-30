@@ -553,3 +553,27 @@ figcaption{font-size:15px;margin-top:18px;text-align:center}
   #match{padding-top:17px;margin:19px 0}
   #match strong,#match p{font-size:14px}
 }
+
+#language-list{max-height:calc(100dvh - var(--header) - 12px);overflow-y:auto}
+#language-list button{text-align:start}
+:root[dir=rtl] .topbar{direction:rtl}
+:root[dir=rtl] .brand,:root[dir=rtl] a[href^="tel:"],:root[dir=rtl] .slides,:root[dir=rtl] #date,:root[dir=rtl] #time{direction:ltr}
+:root[dir=rtl] #language-list{right:auto;left:-10px}
+:root[dir=rtl] .welcome{direction:ltr}
+:root[dir=rtl] .welcome-line{direction:rtl}
+:root[dir=rtl] .dismiss{right:auto;left:14px}
+:root[dir=rtl] .way .photo,:root[dir=rtl] #price-list summary{text-align:start}
+:root[dir=rtl] .hero-text{direction:rtl}
+:root[dir=rtl] .hero h1{font-family:Arial,sans-serif;letter-spacing:normal;line-height:1.12}
+:root[dir=rtl] .hero h1 em{letter-spacing:normal}
+@media(min-width:741px){
+  :root[dir=rtl] .hero-pictures{left:calc(50% - min(24vw,440px))}
+  :root:is([lang=he],[lang=it],[lang=de],[lang=fr]) .hero h1{font-size:min(5.9vw,10vh,110px)}
+}
+@media(max-width:740px){
+  :root:is([lang=he],[lang=it],[lang=de],[lang=fr]) .hero h1{font-size:clamp(39px,11.7vw,76px)}
+  :root:is([lang=he],[lang=it],[lang=de],[lang=fr]) .hero-actions{flex-wrap:wrap;row-gap:10px}
+  :root:is([lang=he],[lang=it],[lang=de],[lang=fr]) .quick-info>span{white-space:normal}
+}
+:root[dir=rtl] .more-photos,:root[dir=rtl] input[type=number]{direction:ltr}
+:root[dir=rtl] .hero .eyebrow{letter-spacing:normal}

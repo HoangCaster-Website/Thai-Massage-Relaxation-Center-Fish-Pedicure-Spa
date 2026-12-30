@@ -6,11 +6,16 @@ const photo = name => 'assets/photos/' + name + '.jpg';
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const small = matchMedia('(max-width: 999px)');
 const number = n => String(n).padStart(2, '0');
-let hu = false;
+let activeLanguage = 'hu';
 let currency = 1;
 let category = 'body';
-const tr = (en, magyar) => hu ? magyar : en;
-const local = pair => pair[Number(hu)];
+function tr(en, magyar) {
+  if (activeLanguage === 'hu') return magyar;
+  return spaTranslations[activeLanguage]?.[en] ?? en;
+}
+function local([en, magyar]) {
+  return Array.isArray(en) ? en.map((line, i) => tr(line, magyar[i])) : tr(en, magyar);
+}
 const minutes = n => n + tr(' min', ' perc');
 $('#year').textContent = new Date().getFullYear();
 
@@ -376,9 +381,9 @@ document.addEventListener('keydown', e => {
 const categoryPhotos = {body:'vault',focus:'foot',fish:'water',nails:'chairs'};
 function priceText(row, upper, factor = 1) {
   if (!row) return tr('On request','Érdeklődjön');
-  const format = n => new Intl.NumberFormat(hu?'hu-HU':'en-GB',{maximumFractionDigits:2}).format(n*factor);
+  const format = n => new Intl.NumberFormat(activeLanguage,{maximumFractionDigits:2}).format(n*factor);
   const value = format(row[currency]) + (upper ? '–'+format(upper[currency]) : '');
-  return currency === 1 ? value+' Ft' : (hu ? value+' €' : '€'+value);
+  return currency === 1 ? value+' Ft' : (['he','en'].includes(activeLanguage) ? '€'+value : value+' €');
 }
 function renderPrices(openIndex) {
   const list = $('#price-list');
@@ -389,7 +394,7 @@ function renderPrices(openIndex) {
     details.name = 'spa-menu';
     details.dataset.id = id;
     const rate = priceText(item.prices[0],item.upper);
-    const starting = item.prices.length > 1 ? tr('from '+rate, rate+'-tól') : rate;
+    const starting = item.prices.length > 1 ? tr('From {price}', '{price}-tól').replace('{price}',rate) : rate;
     details.innerHTML = '<summary><strong>'+local(item.name)+'</strong><span>'+starting+'</span>'+icon('plus')+'</summary>';
     const options = document.createElement('div');
     options.className = 'service-prices';
@@ -507,8 +512,10 @@ function requestMessage() {
   const name = local(selected().name);
   const extra = discount() === 20 ? tr(' We would like a couples’ room (20% off).',' Páros szobát kérünk (20% kedvezmény).') :
                 discount() === 15 ? tr(' We would like the group offer (15% off).',' A csoportos ajánlatot kérjük (15% kedvezmény).') : '';
-  return tr('Hello! I’d like to book '+name+howLong+' for '+count+(count===1?' guest':' guests')+' on '+when+'.'+extra+' Could you confirm availability and the price?',
-    'Jó napot! Időpontot szeretnék kérni '+count+' főre. '+name+howLong+', '+when+'.'+extra+' Kérem, erősítsék meg az időpontot és az árat!');
+  const message = tr('Hello! I would like to book {service} for {count} guest(s) on {when}.{extra} Could you confirm availability and the price?',
+    'Jó napot! Időpontot szeretnék kérni {count} főre. {service}, {when}.{extra} Kérem, erősítsék meg az időpontot és az árat!');
+  const values = {service:name+howLong, count, when, extra};
+  return message.replace(/\{(service|count|when|extra)\}/g, (_, key) => values[key]);
 }
 function validRequest() {
   const now = budapestNow();
@@ -543,11 +550,11 @@ $('#copy').onclick = async () => {
   $('#feedback').hidden = false;
 };
 
-// Keep the original English copy in the markup for search and no-script visitors.
+// Hungarian is rendered directly in HTML, including before scripts load.
 const translations = [];
 for (const [attribute, target] of [['data-hu','textContent'],['data-label','aria-label'],['data-alt','alt']]) {
   for (const element of $$('['+attribute+']')) {
-    const en = target==='textContent' ? element.textContent : element.getAttribute(target);
+    const en = element.getAttribute(attribute === 'data-hu' ? 'data-en' : attribute+'-en');
     const magyar = element.getAttribute(attribute);
     translations.push(() => {
       if (target==='textContent') element.textContent = tr(en,magyar);
@@ -556,7 +563,8 @@ for (const [attribute, target] of [['data-hu','textContent'],['data-label','aria
   }
 }
 function setLanguage(language, initial = false) {
-  hu = language==='hu';
+  activeLanguage = language;
+  document.documentElement.dir = language === 'he' ? 'rtl' : 'ltr';
   document.documentElement.lang = language;
   translations.forEach(apply => apply());
   $('#language span').textContent = language.toUpperCase();
@@ -572,8 +580,11 @@ function setLanguage(language, initial = false) {
   }
 }
 $$('[data-lang]').forEach(btn => btn.onclick = () => setLanguage(btn.dataset.lang));
-let initialLanguage = 'en';
-try { if (localStorage.getItem('vaci10-lang') === 'hu') initialLanguage='hu' } catch {}
+let initialLanguage = 'hu';
+try {
+  const saved = localStorage.getItem('vaci10-lang');
+  if ($$('[data-lang]').some(button => button.dataset.lang === saved)) initialLanguage = saved;
+} catch {}
 setLanguage(initialLanguage, true);
 
 // Offer only durations and prices printed for the treatment that fits the preference.
